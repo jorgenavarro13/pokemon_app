@@ -1,0 +1,90 @@
+/* Grid que contiene todas las tarjetas */
+.pokemon-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  padding: 22px;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+
+/* Contenedor de cada tarjeta (útil si necesitas wrapping) */
+.pokemon-container{
+  display: block;
+}
+
+/* Tarjeta individual */
+.pokemon-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,250,240,0.96));
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 4px solid rgba(0,0,0,0.06);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.pokemon-card:hover{ transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 30px rgba(0,0,0,0.18); }
+
+/* Efecto sutil tipo 'pokeball' detrás de la tarjeta */
+.pokemon-card::after{
+  content: '';
+  position: absolute;
+  right: -40%;
+  top: -40%;
+  width: 220%;
+  height: 220%;
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.03) 40%, transparent 41%), linear-gradient(90deg,#fff 49%, #f03b3b 51%);
+  transform: rotate(25deg);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* Nombre e identificación */
+.pokemon-name{
+  font-family: 'Press Start 2P', 'Nunito', sans-serif;
+  font-size: 1rem;
+  color: #111;
+  text-transform: capitalize;
+  margin-top: 6px;
+}
+.pokemon-id{
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  font-size: 0.85rem;
+  background: rgba(255,255,255,0.7);
+  padding: 4px 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+/* Imagen */
+.pokemon-img{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px auto;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #f8fafc);
+  box-shadow: inset 0 6px 10px rgba(0,0,0,0.04);
+}
+.pokemon-img img{
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  transition: transform .18s ease;
+}
+.pokemon-card:hover .pokemon-img img{ transform: translateY(-6px) scale(1.06); }
+
+/* Responsive tweaks */
+@media (max-width: 480px){
+  .Title h1{ font-size: 1rem; }
+  .pokemon-img{ width: 110px; height: 110px; }
+  .pokemon-img img{ width: 90px; height: 90px; }
+}

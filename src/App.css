@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700&display=swap');
+
+:root{
+  --poke-red: #F03B3B;
+  --poke-yellow: #FFD23F;
+  --poke-blue: #3B82F6;
+}
+
+/* Global background and base font */
+body{
+  margin: 0;
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.05) 0, transparent 25%), linear-gradient(180deg,#ef4545 0%, #f9ad2f 65%);
+  min-height: 100vh;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Title / header */
+.Title{
+    text-align: center;
+    color: #fff;
+    margin-top: 18px;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+.Title h1{
+    font-family: 'Press Start 2P', 'Segoe UI', sans-serif;
+    font-size: 1.6rem;
+    margin: 0.4rem 0;
+}
+
+/* Logo */
+.Logo{
+    display: block;
+    margin: 6px auto 10px;
+    width: 80px;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.28));
+    transition: transform .28s ease;
+}
+.Logo:hover{ transform: rotate(8deg) scale(1.05); }
+
+/* Buttons */
+.ButtonsContainer{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.Buttons{
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: white;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(180deg,var(--poke-blue), #8ca5da);
+    box-shadow: 0 6px 12px rgba(37,99,235,0.22);
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+.Buttons:hover{ transform: translateY(-px); box-shadow: 0 10px 18px rgba(37,99,235,0.28); }
+.Buttons:disabled{ opacity: .8; cursor: not-allowed; box-shadow: none; transform: none; background: linear-gradient(180deg,#9CA3AF,#6B7280); }
