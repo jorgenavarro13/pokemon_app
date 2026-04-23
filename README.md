@@ -1,20 +1,37 @@
-# React + Vite
+# Pokemon App
+Bienvenido a mi app de Pokemon :D
+Jorge Arturo Montiel Navarro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+App de React que consume la [PokéAPI](https://pokeapi.co/) para mostrar una lista de Pokémon en tarjetas con estilo inspirado en los juegos clásicos.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** — UI con componentes funcionales
+- **Vite** (rolldown-vite) — bundler y dev server
+- **PokéAPI** — `https://pokeapi.co/api/v2/pokemon` — REST API pública, sin autenticación
 
-## React Compiler
+## Correr el proyecto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Styling updates (Pokemon look)
+## Comando `pokemon` en la terminal (Windows)
 
-Se agregaron estilos para darle a la app una apariencia inspirada en Pokémon: fondo degradado, tipografías, tarjetas con efecto "pokeball", botones redondeados y una cuadrícula responsiva para las cartas. Revisa `src/App.css` y `src/Pokemon.css` para detalles y personalización.
+Para abrir la app directamente desde la terminal con `pokemon`, crea un archivo `.bat` y agrégalo al PATH:
 
-## Expanding the ESLint configuration
+1. Crea `pokemon.bat` en alguna carpeta (ej. `C:\scripts\`):
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bat
+@echo off
+cd /d "C:\ruta\al\proyecto"
+start http://localhost:5173
+npm run dev
+```
+
+2. Agrega esa carpeta al PATH del sistema:
+   - Busca **"Variables de entorno"** en el menú inicio
+   - En **Path** del usuario, agrega `C:\scripts\`
+
+3. Abre una terminal nueva y escribe `pokemon` — levanta el dev server y abre el navegador.
